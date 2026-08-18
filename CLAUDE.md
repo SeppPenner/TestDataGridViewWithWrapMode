@@ -44,7 +44,7 @@ dotnet build src/TestDataGridViewWithWrapMode.sln -c Release
 There are no tests, so there is no `dotnet test`. A behaviour change is verified by starting the
 program and typing into the `RichTextBox`.
 
-- Single target framework `net9.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`,
+- Single target framework `net10.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`,
   but nothing in the repository builds RID specific, and the publish is framework dependent.
 - All build properties live directly in the single `.vbproj`. There is **no**
   `Directory.Build.props` in this repository.
@@ -54,7 +54,7 @@ program and typing into the `RichTextBox`.
   warnings instead of extending that list. `NuGetAudit` and `NuGetAuditMode=all` are on, so a
   vulnerable transitive package fails the build too.
 - The only package reference is `GitVersion.MsBuild`, and versions come from it out of the git tags,
-  for example `1.0.8-1` for the first commit after tag `1.0.7`. Never edit a version property or an
+  for example `1.0.9-1` for the first commit after tag `1.0.8`. Never edit a version property or an
   assembly version by hand.
 - Restore needs nuget.org. If a private feed is configured globally on the machine and answers 404
   for public packages, restore fails with `NU1301`. Then build with an explicit source:
@@ -116,22 +116,23 @@ Do not silently "clean up" these, they are existing behaviour:
   configured outside of this repository. There is no pipeline file here.
 - **`.gitattributes` is the unmodified Visual Studio template** with `* text=auto` and every other
   rule commented out. Any binary file that must not be normalized needs its own rule.
-- **Stale `bin` and `obj` folders.** The working tree still holds output from `net5.0-windows7.0`
-  through `net9.0-windows`. They are ignored by `.gitignore`, so they only clutter a `grep`.
+- **Stale `bin` and `obj` folders.** The working tree still holds the output of every framework this
+  program ever targeted, starting at `net5.0-windows7.0`. They are ignored by `.gitignore`, so they
+  only clutter a `grep`.
 
 ## Releasing
 
 1. Make the change.
 2. Add an entry at the top of `Changelog.md` in the existing format:
-   `* **Version 1.0.8.0 (2026-08-18)** : Short description.`
+   `* **Version 1.0.9.0 (YYYY-MM-DD)** : Short description.`
 3. Commit that.
-4. Tag the commit with the plain version number, no `v` prefix (`1.0.7`, `1.0.6`, ...). The existing
+4. Tag the commit with the plain version number, no `v` prefix (`1.0.8`, `1.0.7`, ...). The existing
    tags are lightweight tags, create new ones the same way.
 5. Push the commits and the tag.
 
-The version in the `Changelog.md` has four parts (`1.0.8.0`), the tag has three (`1.0.8`). GitVersion
+The version in the `Changelog.md` has four parts (`1.0.9.0`), the tag has three (`1.0.9`). GitVersion
 turns the tag into the assembly version, so an untagged commit produces something like
-`1.0.8-1+Branch.master.Sha...`. There is no installer to build and no package to push, so the release
+`1.0.9-1+Branch.master.Sha...`. There is no installer to build and no package to push, so the release
 ends with the push.
 
 ## Git
