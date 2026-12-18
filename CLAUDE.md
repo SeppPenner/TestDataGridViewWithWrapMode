@@ -44,7 +44,7 @@ dotnet build src/TestDataGridViewWithWrapMode.sln -c Release
 There are no tests, so there is no `dotnet test`. A behaviour change is verified by starting the
 program and typing into the `RichTextBox`.
 
-- Single target framework `net10.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`,
+- Single target framework `net11.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`,
   but nothing in the repository builds RID specific, and the publish is framework dependent.
 - All build properties live directly in the single `.vbproj`. There is **no**
   `Directory.Build.props` in this repository.
